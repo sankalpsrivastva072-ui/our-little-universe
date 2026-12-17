@@ -1,0 +1,145 @@
+import React, { useState } from 'react';
+
+const navItems = [
+  ['Home', '⌂'], ['Scrapbook', '▧'], ['Our Story', '♡'], ['Letters', '✉'],
+  ['Reasons', '✿'], ['Bucket List', '☼'], ['Soundtrack', '♫'], ['Surprise', '✧']
+];
+
+const memories = [
+  { date: 'A day to remember', title: 'That lovely little moment', note: 'Add the story behind this memory here.', color: 'peach', emoji: '🌷' },
+  { date: 'One of my favourites', title: 'Your happiest smile', note: 'A tiny moment that means the world to me.', color: 'lilac', emoji: '🦋' },
+  { date: 'Forever in my mind', title: 'Us being us', note: 'The ordinary days become extraordinary with you.', color: 'yellow', emoji: '☁️' },
+  { date: 'A favourite chapter', title: 'Our little adventure', note: 'Write about a place you went together.', color: 'mint', emoji: '🍓' },
+];
+const reasons = [
+  'The way your smile changes my whole day.',
+  'How you make ordinary moments feel special.',
+  'Your laugh — especially when it catches you by surprise.',
+  'The little things you remember.',
+  'Because I can be completely myself with you.',
+  'The way you make the world feel softer.',
+  'All the tiny, beautiful things that make you you.',
+  'Because every day gives me another reason.'
+];
+const letters = [
+  ['For when you need a smile', 'Hey love, I hope this little note reminds you how special you are. Even on the days that feel a bit heavy, please remember that you are loved, appreciated, and never ordinary to me. ♡'],
+  ['For a difficult day', 'Take a breath, sweetheart. You do not have to have everything figured out today. Be gentle with yourself. I believe in you, and I am always cheering for you.'],
+  ['Just because', 'There is no special occasion today. I just wanted another excuse to tell you that having you in my life is one of my favourite things.']
+];
+
+function App() {
+  const [page, setPage] = useState('Home');
+  const [openedLetter, setOpenedLetter] = useState(-1);
+  const [revealed, setRevealed] = useState([]);
+  const [checked, setChecked] = useState([false, false, false, false, false]);
+  const [surprise, setSurprise] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
+
+  const go = (name) => { setPage(name); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const toggleReason = (i) => setRevealed(old => old.includes(i) ? old.filter(x => x !== i) : [...old, i]);
+  const toggleTask = (i) => setChecked(old => old.map((v, n) => n === i ? !v : v));
+
+  return <div className="site-shell">
+    <div className="top-ribbon">made with a little extra love <span>♡</span></div>
+    <header className="header">
+      <button className="brand" onClick={() => go('Home')} aria-label="Go home">
+        <span className="brand-mark">♡</span><span>our little universe</span>
+      </button>
+      <button className="music-toggle" onClick={() => setMusicOn(!musicOn)}>{musicOn ? '♫ Music on' : '♫ Our soundtrack'}</button>
+    </header>
+
+    <nav className="nav" aria-label="Main navigation">
+      {navItems.map(([name, icon]) => <button key={name} className={page === name ? 'nav-link active' : 'nav-link'} onClick={() => go(name)}>
+        <span>{icon}</span>{name}
+      </button>)}
+    </nav>
+
+    <main>
+      {page === 'Home' && <section className="hero page-in">
+        <div className="hero-copy">
+          <div className="eyebrow"><span>✿</span> a tiny place, just for us <span>✿</span></div>
+          <h1>Welcome to<br/><em>our little</em> universe.</h1>
+          <p className="hero-text">A collection of moments, memories, silly things, and all the little reasons I’m glad it’s you.</p>
+          <button className="primary-btn" onClick={() => go('Scrapbook')}>Come on in <span>♡</span></button>
+          <div className="signature">made just for you <span>♥</span></div>
+        </div>
+        <div className="hero-art">
+          <div className="sunburst">✳</div><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
+          <div className="hero-card">
+            <div className="hero-photo"><span>♡</span><small>our favourite kind of magic</small></div>
+            <div className="hero-caption">you + me, always</div>
+          </div>
+          <span className="float flower">✿</span><span className="float sparkle">✧</span><span className="float heart">♥</span>
+          <div className="tiny-note">psst...<br/>you're my<br/>favourite.</div>
+        </div>
+      </section>}
+
+      {page === 'Scrapbook' && <section className="content-page page-in">
+        <PageHeading kicker="little pieces of forever" title="Our scrapbook" subtitle="A home for the moments I never want to forget." />
+        <div className="scrap-grid">{memories.map((m, i) => <article className={`memory-card ${m.color}`} key={m.title}>
+          <div className="tape"></div><div className="memory-image"><span>{m.emoji}</span><small>your photo goes here</small></div>
+          <div className="hand-date">{m.date}</div><h3>{m.title}</h3><p>{m.note}</p><span className="card-heart">♡</span>
+        </article>)}</div>
+        <p className="helper-note">♡ Replace these sample cards with your own photos and memories.</p>
+      </section>}
+
+      {page === 'Our Story' && <section className="content-page page-in">
+        <PageHeading kicker="chapter by chapter" title="Our story" subtitle="Every love story has its little moments. These are ours." />
+        <div className="timeline">
+          {[
+            ['The beginning', 'The day our paths crossed.', '🌱'],
+            ['The first hello', 'A conversation that became something lovely.', '💌'],
+            ['A favourite memory', 'One of those days I wish I could replay.', '📸'],
+            ['Right now', 'Still learning, laughing, and making memories.', '🌷']
+          ].map((x, i) => <div className="timeline-item" key={x[0]}><div className="timeline-dot">{x[2]}</div><div className="timeline-card"><span className="hand-date">CHAPTER 0{i+1}</span><h3>{x[0]}</h3><p>{x[1]}</p></div></div>)}
+        </div>
+        <p className="helper-note">Add your real dates and milestones to make this timeline yours.</p>
+      </section>}
+
+      {page === 'Letters' && <section className="content-page page-in">
+        <PageHeading kicker="sealed with a kiss" title="Letters for you" subtitle="Little notes for whenever you need them." />
+        <div className="letter-grid">{letters.map(([title, body], i) => <button className={`envelope ${openedLetter === i ? 'opened' : ''}`} key={title} onClick={() => setOpenedLetter(openedLetter === i ? -1 : i)}>
+          <span className="envelope-icon">{openedLetter === i ? '💌' : '✉️'}</span><span className="letter-title">{title}</span>
+          <span className="letter-hint">{openedLetter === i ? 'tap to close' : 'tap to open'}</span>
+          {openedLetter === i && <span className="letter-body">{body}</span>}
+        </button>)}</div>
+      </section>}
+
+      {page === 'Reasons' && <section className="content-page page-in">
+        <PageHeading kicker="a list that could go on forever" title="Reasons I love you" subtitle="Tap a little note to turn it over." />
+        <div className="reason-grid">{reasons.map((r, i) => <button className={`reason-card ${revealed.includes(i) ? 'revealed' : ''}`} key={i} onClick={() => toggleReason(i)}>
+          {revealed.includes(i) ? <><span className="reason-number">♡</span><p>{r}</p></> : <><span className="reason-number">{String(i+1).padStart(2,'0')}</span><span className="reason-prompt">a little reason</span><span className="reason-flower">✿</span></>}
+        </button>)}</div>
+        <p className="helper-note">There are 8 starter notes here — add your own until you reach 100!</p>
+      </section>}
+
+      {page === 'Bucket List' && <section className="content-page page-in">
+        <PageHeading kicker="someday, somewhere, together" title="Our bucket list" subtitle="Little adventures and big dreams waiting for us." />
+        <div className="bucket-list">{['Watch the sunset somewhere beautiful','Take a spontaneous little road trip','Have a picnic under the trees','Make a scrapbook together','Try a new dessert place','Take a photo booth picture'].map((item, i) => <button className={`bucket-item ${checked[i % checked.length] ? 'done' : ''}`} onClick={() => toggleTask(i % checked.length)} key={item}><span className="check">{checked[i % checked.length] ? '✓' : ''}</span><span>{item}</span><span className="bucket-star">✧</span></button>)}</div>
+        <p className="helper-note">Tap the circle when you've done one together. Add more dreams in the code later.</p>
+      </section>}
+
+      {page === 'Soundtrack' && <section className="content-page page-in">
+        <PageHeading kicker="songs that sound like us" title="Our soundtrack" subtitle="A few songs that hold a little piece of our story." />
+        <div className="playlist-card"><div className="record">♫</div><div><span className="hand-date">SIDE A · THE FEELINGS</span><h3>Our little playlist</h3><p>Add your favourite songs, artists, and a Spotify playlist embed here.</p><button className="outline-btn" onClick={() => setMusicOn(!musicOn)}>{musicOn ? 'Pause button state' : 'Play button state'} ♫</button></div></div>
+        <div className="song-note">“Some songs just feel like a person.” <span>— a little thought</span></div>
+        <p className="helper-note">This is a visual starter. Add a Spotify embed or music link when you're ready.</p>
+      </section>}
+
+      {page === 'Surprise' && <section className="content-page surprise-page page-in">
+        <div className="surprise-box"><span className="surprise-stars">✧　♡　✧</span><div className="eyebrow">one last little thing</div><h1>A tiny surprise<br/><em>for my favourite person.</em></h1>
+          {!surprise ? <><p>There is something waiting for you behind this button...</p><button className="primary-btn" onClick={() => setSurprise(true)}>Open your surprise ♡</button></> :
+          <div className="final-message"><div className="big-heart">♥</div><h2>It's you. It's always been you.</h2><p>Thank you for being part of my world. I hope this little website makes you smile whenever you visit it.</p><span className="signature">all my love, always ♡</span></div>}
+        </div>
+      </section>}
+    </main>
+
+    <footer className="footer"><span>made with love, just for you</span><span>♡</span><span>our little universe · forever in progress</span></footer>
+  </div>;
+}
+
+function PageHeading({ kicker, title, subtitle }) {
+  return <div className="page-heading"><div className="eyebrow"><span>✿</span> {kicker} <span>✿</span></div><h1>{title}</h1><p>{subtitle}</p></div>;
+}
+
+export default App;
