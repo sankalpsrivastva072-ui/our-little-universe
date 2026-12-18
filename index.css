@@ -21,9 +21,11 @@ button{font:inherit;cursor:pointer}.site-shell{max-width:1180px;margin:auto;padd
 .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:0 auto}
 .video-memory-card{overflow:hidden;background:#fff;border:1px solid #f0dfe0;padding:12px;box-shadow:0 8px 25px #8f657014;transform:rotate(-.5deg)}
 .video-memory-card:nth-child(even){transform:rotate(.6deg);background:#fffdfb}
-.video-frame{overflow:hidden;border-radius:9px;background:#2f2529;aspect-ratio:16/10}
-.video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#2f2529}
+.video-frame{overflow:hidden;position:relative;border-radius:9px;background:#2f2529;aspect-ratio:16/9;isolation:isolate}
+.video-frame video{display:block;width:100%;height:100%}
+.video-frame .video-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.62);transform:scale(1.12);z-index:0}
+.video-frame .video-foreground{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent}
 .video-memory-copy{padding:12px 5px 5px}
 .video-memory-copy h3{font-family:'Playfair Display',serif;font-weight:500;color:#77565e;font-size:20px;margin:4px 0}
 .video-memory-copy p{font-size:12px;line-height:1.6;color:#a18a8b;margin:0}
-@media(max-width:600px){.video-grid{grid-template-columns:1fr;gap:18px}.video-memory-card{transform:none!important}.video-frame{aspect-ratio:16/11}}
+@media(max-width:600px){.video-grid{grid-template-columns:1fr;gap:18px}.video-memory-card{transform:none!important}.video-frame{aspect-ratio:16/9}}
