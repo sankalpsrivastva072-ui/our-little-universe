@@ -228,16 +228,16 @@ function App() {
         {page === 'Our Story' && (
           <section className="content-page page-in">
             <PageHeading
-              kicker="chapter by chapter"
+              kicker="one year, a thousand memories"
               title="Our story"
-              subtitle="Every love story has its little moments. These are ours."
+              subtitle="We didn't have a perfect story — we had a real one. And every laugh, every difficult conversation, and every time we found our way back to understanding each other became part of ours."
             />
             <div className="timeline">
               {[
-                ['The beginning', 'The day our paths crossed.', '🌱'],
-                ['The first hello', 'A conversation that became something lovely.', '💌'],
-                ['A favourite memory', 'One of those days I wish I could replay.', '📸'],
-                ['Right now', 'Still learning, laughing, and making memories.', '🌷']
+                ['The beginning of us', 'Somewhere along the way, two people found each other and started building something neither of us could fully understand yet. What began as a little connection slowly became a big part of our lives.', '🌱'],
+                ['Learning each other', 'We had beautiful days, silly moments, and memories that still make me smile. We also had fights and misunderstandings. Sometimes we struggled to understand what the other was feeling, but every moment taught us a little more about each other.', '💌'],
+                ['10 November · One whole year', 'Our first anniversary. One year of us — not perfect, not always easy, but real and ours. We made it through so many ups and downs, and that date became a reminder of how far we had come together.', '♡'],
+                ['A little wiser, a lot closer', 'Today, we know each other so much better than we did at the beginning. We have learned more about each other’s hearts, feelings, and ways of thinking. We are still growing, still learning, and still writing our story — one day at a time.', '🌷']
               ].map((x, i) => (
                 <div className="timeline-item" key={x[0]}>
                   <div className="timeline-dot">{x[2]}</div>
@@ -250,7 +250,7 @@ function App() {
               ))}
             </div>
             <p className="helper-note">
-              Add your real dates and milestones to make this timeline yours.
+              One year down, so many chapters still waiting for us. Here’s to choosing understanding, growing together, and making the next memories even sweeter. ♡
             </p>
           </section>
         )}
