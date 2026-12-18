@@ -325,18 +325,24 @@ function App() {
         {page === 'Bucket List' && (
           <section className="content-page page-in">
             <PageHeading
-              kicker="someday, somewhere, together"
+              kicker="a thousand little tomorrows"
               title="Our bucket list"
-              subtitle="Little adventures and big dreams waiting for us."
+              subtitle="A collection of things I want to experience with you — from the simplest little dates to the adventures we'll remember forever."
             />
             <div className="bucket-list">
               {[
-                'Watch the sunset somewhere beautiful',
-                'Take a spontaneous little road trip',
-                'Have a picnic under the trees',
-                'Make a scrapbook together',
-                'Try a new dessert place',
-                'Take a photo booth picture'
+                'Watch the sunset together and stay until the sky fills with stars',
+                'Take a spontaneous road trip with our favourite songs playing',
+                'Plan a cute picnic, share snacks, and talk about everything',
+                'Make a scrapbook filled with photos, notes, and little memories',
+                'Explore a new café and order something neither of us has tried',
+                'Take silly photo-booth pictures and keep them forever',
+                'Dance together to our favourite song, even if there is no music',
+                'Go somewhere new and make it our special little place',
+                'Celebrate a tiny achievement like it is the biggest occasion',
+                'Spend a whole day together with no plans and no rush',
+                'Watch a movie under one blanket with all our favourite snacks',
+                'Look back at this list one day and smile at everything we did'
               ].map((item, i) => (
                 <button
                   className={`bucket-item ${checked[i] ? 'done' : ''}`}
@@ -350,7 +356,7 @@ function App() {
               ))}
             </div>
             <p className="helper-note">
-              Tap the circle when you've done one together. Add more dreams in the code later.
+              Tap a little circle whenever we make one of these dreams a memory. And whenever we think of something new, it belongs on this list too. ♡
             </p>
           </section>
         )}
