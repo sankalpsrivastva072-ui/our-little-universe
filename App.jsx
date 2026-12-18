@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 const navItems = [
   ['Home', '⌂'], ['Scrapbook', '▧'], ['Video Memories', '▶'], ['Our Story', '♡'], ['Letters', '✉'],
@@ -61,6 +61,31 @@ function App() {
   const [checked, setChecked] = useState([false, false, false, false, false, false]);
   const [surprise, setSurprise] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
+  const musicRef = useRef(null);
+
+  useEffect(() => {
+    const audio = musicRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.7;
+    audio.play()
+      .then(() => setMusicOn(true))
+      .catch(() => setMusicOn(false));
+  }, []);
+
+  const toggleMusic = () => {
+    const audio = musicRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.play()
+        .then(() => setMusicOn(true))
+        .catch(() => setMusicOn(false));
+    } else {
+      audio.pause();
+      setMusicOn(false);
+    }
+  };
 
   const go = (name) => {
     setPage(name);
@@ -77,6 +102,13 @@ function App() {
 
   return (
     <div className="site-shell">
+      <audio
+        ref={musicRef}
+        src="/music/ReelAudio-95698.mp3"
+        loop
+        preload="auto"
+      />
+
       <div className="top-ribbon">
         made with a little extra love <span>♡</span>
       </div>
@@ -86,8 +118,13 @@ function App() {
           <span className="brand-mark">♡</span>
           <span>our little universe</span>
         </button>
-        <button className="music-toggle" onClick={() => setMusicOn(!musicOn)}>
-          {musicOn ? '♫ Music on' : '♫ Our soundtrack'}
+        <button
+          className="music-toggle"
+          onClick={toggleMusic}
+          aria-label={musicOn ? 'Pause background music' : 'Play background music'}
+          aria-pressed={musicOn}
+        >
+          {musicOn ? '♫ Pause music' : '♫ Play our song'}
         </button>
       </header>
 
@@ -386,16 +423,8 @@ function App() {
   margin: '30px auto',
   textAlign: 'center'
 }}>
-  <audio
-    id="backgroundMusic"
-    src="/music/ReelAudio-95698.mp3"
-    autoPlay
-    loop
-    preload="auto"
-  />
-
   <p className="helper-note">
-    ♡ Bacha — Prabh Gill ♡
+    ♡ Bacha — Prabh Gill · playing throughout our little universe ♡
   </p>
 </div>
 
