@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 
 const navItems = [
-  ['Home', '⌂'], ['Scrapbook', '▧'], ['Our Story', '♡'], ['Letters', '✉'],
+  ['Home', '⌂'], ['Scrapbook', '▧'], ['Video Memories', '▶'], ['Our Story', '♡'], ['Letters', '✉'],
   ['Reasons', '✿'], ['Bucket List', '☼'], ['Soundtrack', '♫'], ['Surprise', '✧']
 ];
 
@@ -185,6 +185,40 @@ function App() {
             <p className="helper-note">
               ♡ Four little memories, with a million more to come.
             </p>
+          </section>
+        )}
+
+        {page === 'Video Memories' && (
+          <section className="content-page page-in">
+            <PageHeading
+              kicker="little moments on repeat"
+              title="Our video memories"
+              subtitle="Five tiny windows into moments I wish I could replay forever."
+            />
+            <div className="video-grid">
+              {[
+                ['/videos/beautiful-eyes.mp4', 'Beautiful eyes', 'I could get lost in them.'],
+                ['/videos/cutie-moments.mp4', 'Cutie moments', 'The little things that make me smile.'],
+                ['/videos/sweetest-smile.mp4', 'Your sweetest smile', 'My favourite view, every time.'],
+                ['/videos/my-favourite-girl.mp4', 'My favourite girl', 'Always you, in every frame.'],
+                ['/videos/endless-us.mp4', 'Endless us', 'Here is to all the moments still to come.']
+              ].map(([src, title, note]) => (
+                <article className="video-memory-card" key={src}>
+                  <div className="video-frame">
+                    <video controls playsInline preload="metadata">
+                      <source src={src} type="video/mp4" />
+                      Your browser does not support this video.
+                    </video>
+                  </div>
+                  <div className="video-memory-copy">
+                    <span className="hand-date">a little memory ♡</span>
+                    <h3>{title}</h3>
+                    <p>{note}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="helper-note">♡ Some moments deserve to be watched a thousand times.</p>
           </section>
         )}
 
