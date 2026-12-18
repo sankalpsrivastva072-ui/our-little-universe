@@ -318,32 +318,51 @@ function App() {
           </section>
         )}
 
-        {page === 'Soundtrack' && (
-          <section className="content-page page-in">
-            <PageHeading
-              kicker="songs that sound like us"
-              title="Our soundtrack"
-              subtitle="A few songs that hold a little piece of our story."
-            />
-            <div className="playlist-card">
-              <div className="record">♫</div>
-              <div>
-                <span className="hand-date">SIDE A · THE FEELINGS</span>
-                <h3>Our little playlist</h3>
-                <p>Add your favourite songs, artists, and a Spotify playlist embed here.</p>
-                <button className="outline-btn" onClick={() => setMusicOn(!musicOn)}>
-                  {musicOn ? 'Pause button state' : 'Play button state'} ♫
-                </button>
-              </div>
-            </div>
-            <div className="song-note">
-              “Some songs just feel like a person.” <span>— a little thought</span>
-            </div>
-            <p className="helper-note">
-              This is a visual starter. Add a Spotify embed or music link when you're ready.
-            </p>
-          </section>
-        )}
+        
+{page === 'Soundtrack' && (
+  <section className="content-page page-in">
+    <PageHeading
+      kicker="songs that sound like us"
+      title="Our soundtrack"
+      subtitle="A little music for every moment of us."
+    />
+
+    <div className="playlist-card">
+      <div className="record">♫</div>
+      <div>
+        <span className="hand-date">SIDE A · THE FEELINGS</span>
+        <h3>Our little playlist</h3>
+        <p>For slow evenings, warm hugs, and thinking of you.</p>
+      </div>
+    </div>
+
+    <div style={{
+      width: '100%',
+      maxWidth: '600px',
+      margin: '30px auto'
+    }}>
+      <iframe
+        title="Our romantic playlist"
+        src="https://open.spotify.com/embed/playlist/2QTlqQMe9nJ6cywVU4xpFY?utm_source=generator"
+        width="100%"
+        height="380"
+        style={{ borderRadius: '12px', border: 'none' }}
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <div className="song-note">
+      "Some songs just feel like a person."
+      <span> — a little thought</span>
+    </div>
+
+    <p className="helper-note">
+      ♡ Press play and let the music remind you of us.
+    </p>
+  </section>
+)}
+
 
         {page === 'Surprise' && (
           <section className="content-page surprise-page page-in">
