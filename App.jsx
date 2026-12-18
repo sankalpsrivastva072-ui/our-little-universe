@@ -31,7 +31,7 @@ function App() {
   const [page, setPage] = useState('Home');
   const [openedLetter, setOpenedLetter] = useState(-1);
   const [revealed, setRevealed] = useState([]);
-  const [checked, setChecked] = useState([false, false, false, false, false]);
+  const [checked, setChecked] = useState([false, false, false, false, false, false]);
   const [surprise, setSurprise] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
 
@@ -115,7 +115,7 @@ function App() {
 
       {page === 'Bucket List' && <section className="content-page page-in">
         <PageHeading kicker="someday, somewhere, together" title="Our bucket list" subtitle="Little adventures and big dreams waiting for us." />
-        <div className="bucket-list">{['Watch the sunset somewhere beautiful','Take a spontaneous little road trip','Have a picnic under the trees','Make a scrapbook together','Try a new dessert place','Take a photo booth picture'].map((item, i) => <button className={`bucket-item ${checked[i % checked.length] ? 'done' : ''}`} onClick={() => toggleTask(i % checked.length)} key={item}><span className="check">{checked[i % checked.length] ? '✓' : ''}</span><span>{item}</span><span className="bucket-star">✧</span></button>)}</div>
+        <div className="bucket-list">{['Watch the sunset somewhere beautiful','Take a spontaneous little road trip','Have a picnic under the trees','Make a scrapbook together','Try a new dessert place','Take a photo booth picture'].map((item, i) => <button className={`bucket-item ${checked[i] ? 'done' : ''}`} onClick={() => toggleTask(i)} key={item}><span className="check">{checked[i % checked.length] ? '✓' : ''}</span><span>{item}</span><span className="bucket-star">✧</span></button>)}</div>
         <p className="helper-note">Tap the circle when you've done one together. Add more dreams in the code later.</p>
       </section>}
 
