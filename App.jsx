@@ -38,20 +38,20 @@ const memories = [
 ];
 
 const reasons = [
-  'The way your smile changes my whole day.',
-  'How you make ordinary moments feel special.',
-  'Your laugh — especially when it catches you by surprise.',
-  'The little things you remember.',
-  'Because I can be completely myself with you.',
-  'The way you make the world feel softer.',
-  'All the tiny, beautiful things that make you you.',
-  'Because every day gives me another reason.'
+  'Your smile has this quiet magic: somehow, even an ordinary day feels brighter the moment I see it.',
+  'I love how the smallest moments with you become the memories I want to keep forever.',
+  'Your laugh is one of my favourite sounds, and making you smile will never stop being one of my favourite things.',
+  'I love the little details about you — the things you may not even notice, but that make you so wonderfully you.',
+  'With you, I never feel like I have to pretend to be someone else. I can simply be me, and that means more than I can explain.',
+  'You bring a kind of warmth into my life that makes even the difficult days feel a little easier.',
+  'I admire your heart, your strength, your softness, and all the beautiful things that make you who you are.',
+  'And most of all, I love that the more I know you, the more reasons I find to choose you — again and again.'
 ];
 
 const letters = [
-  ['For when you need a smile', 'Hey love, I hope this little note reminds you how special you are. Even on the days that feel a bit heavy, please remember that you are loved, appreciated, and never ordinary to me. ♡'],
-  ['For a difficult day', 'Take a breath, sweetheart. You do not have to have everything figured out today. Be gentle with yourself. I believe in you, and I am always cheering for you.'],
-  ['Just because', 'There is no special occasion today. I just wanted another excuse to tell you that having you in my life is one of my favourite things.']
+  ['For when you need a smile', 'If I could, I would save every little thing that makes you smile and bring them to you whenever you need them. Until then, let this note remind you that you are someone’s favourite thought, favourite smile, and favourite kind of happiness. You make my world lovelier just by being in it. ♡'],
+  ['For a difficult day', 'Hey sweetheart, pause for a moment and take a slow breath. You do not have to be strong every second, and you do not have to figure everything out today. It is okay to rest, to feel, and to take things one little step at a time. I believe in you more than you know. Whatever today looks like, I hope you remember that you deserve patience, kindness, and so much love.'],
+  ['Just because', 'No anniversary, no celebration, no special reason — just a heart that wanted to remind you how much you mean to me. I love the way you make ordinary days feel worth remembering. I love having you to laugh with, think about, and make new memories with. If I had to choose all over again, I would still be happy that life brought me to you.']
 ];
 
 function App() {
@@ -260,7 +260,7 @@ function App() {
             <PageHeading
               kicker="sealed with a kiss"
               title="Letters for you"
-              subtitle="Little notes for whenever you need them."
+              subtitle="Open a note whenever you need a reminder that you are loved, believed in, and thought of."
             />
             <div className="letter-grid">
               {letters.map(([title, body], i) => (
@@ -290,7 +290,7 @@ function App() {
             <PageHeading
               kicker="a list that could go on forever"
               title="Reasons I love you"
-              subtitle="Tap a little note to turn it over."
+              subtitle="Eight little reminders, each one holding a piece of what makes you so special to me."
             />
             <div className="reason-grid">
               {reasons.map((r, i) => (
@@ -317,7 +317,7 @@ function App() {
               ))}
             </div>
             <p className="helper-note">
-              There are 8 starter notes here — add your own until you reach 100!
+              Eight reasons for now, and a hundred more waiting to be written. ♡
             </p>
           </section>
         )}
