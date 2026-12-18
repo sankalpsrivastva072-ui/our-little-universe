@@ -126,9 +126,18 @@ function App() {
               <div className="orbit orbit-two"></div>
               <div className="hero-card">
                 <div className="hero-photo">
-                  <span>♡</span>
-                  <small>our favourite kind of magic</small>
-                </div>
+  <img
+    src="/photos/her-smile-1.jpg"
+    alt="My favourite person"
+    style={{
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      borderRadius: '12px'
+    }}
+  />
+  <small>our favourite kind of magic</small>
+</div>
                 <div className="hero-caption">you + me, always</div>
               </div>
               <span className="float flower">✿</span>
