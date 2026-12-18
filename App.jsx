@@ -343,7 +343,7 @@ function App() {
     }}>
       <iframe
         title="Our romantic playlist"
-        src="https://open.spotify.com/embed/playlist/2QTlqQMe9nJ6cywVU4xpFY?utm_source=generator"
+        src="https://open.spotify.com/embed/playlist/25abFah0dD0J5e8mm7UYVA?utm_source=generator"
         width="100%"
         height="380"
         style={{ borderRadius: '12px', border: 'none' }}
