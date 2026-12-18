@@ -379,21 +379,26 @@ function App() {
       </div>
     </div>
 
-    <div style={{
-      width: '100%',
-      maxWidth: '600px',
-      margin: '30px auto'
-    }}>
-      <iframe
-        title="Our romantic playlist"
-        src="https://open.spotify.com/embed/playlist/25abFah0dD0J5e8mm7UYVA?utm_source=generator"
-        width="100%"
-        height="380"
-        style={{ borderRadius: '12px', border: 'none' }}
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-      ></iframe>
-    </div>
+    
+<div style={{
+  width: '100%',
+  maxWidth: '600px',
+  margin: '30px auto',
+  textAlign: 'center'
+}}>
+  <audio
+    id="backgroundMusic"
+    src="/music/ReelAudio-95698.mp3"
+    autoPlay
+    loop
+    preload="auto"
+  />
+
+  <p className="helper-note">
+    ♡ Bacha — Prabh Gill ♡
+  </p>
+</div>
+
 
     <div className="song-note">
       "Some songs just feel like a person."
