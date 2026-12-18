@@ -205,7 +205,7 @@ function App() {
               ].map(([src, title, note]) => (
                 <article className="video-memory-card" key={src}>
                   <div className="video-frame">
-                    <video controls playsInline preload="metadata">
+                    <video autoPlay muted loop playsInline preload="auto">
                       <source src={src} type="video/mp4" />
                       Your browser does not support this video.
                     </video>
