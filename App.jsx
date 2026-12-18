@@ -424,11 +424,52 @@ function App() {
               ) : (
                 <div className="final-message">
                   <div className="big-heart">♥</div>
-                  <h2>It's you. It's always been you.</h2>
-                  <p>
-                    Thank you for being part of my world. I hope this little website makes you smile whenever you visit it.
-                  </p>
-                  <span className="signature">all my love, always ♡</span>
+                  <h2>Meri Betu Bubu, meri Janeman ♡</h2>
+                  <div className="shayari">
+                    <p>
+                      Teri aankhon mein kuch aisa sukoon milta hai,<br/>
+                      Jaise thaki hui rooh ko apna jahaan milta hai.<br/>
+                      Kabhi jheel si gehri, kabhi taaron si roshan,<br/>
+                      Inmein dekhun toh har baar ek naya khwaab khilta hai.
+                    </p>
+                    <p>
+                      Teri khoobsurati ko lafzon mein kaise bayaan karun,<br/>
+                      Chaand se poochhun ya phoolon se tera zikr karun?<br/>
+                      Teri muskurahat ke aage har nazara feeka lage,<br/>
+                      Tu saamne ho toh bas tujhe hi dekha karun.
+                    </p>
+                    <p>
+                      Par jaan, teri khoobsurati sirf chehre tak nahi,<br/>
+                      Tera dil bhi kisi khoobsurat dua se kam nahi.<br/>
+                      Teri narmi, tera pyaar, tera sabka khayaal rakhna,<br/>
+                      Teri chhoti si fikr mein bhi kitna apnapan chhupa hai.
+                    </p>
+                    <p>
+                      Kabhi meri galtiyon par bhi tune pyaar se samjhaya,<br/>
+                      Kabhi meri khamoshi mein chhupa dard bhi pehchaan paaya.<br/>
+                      Har baar sab kuch aasaan nahi tha hum dono ke liye,<br/>
+                      Phir bhi tune apne pyaar se mera haath thaam kar dikhaya.
+                    </p>
+                    <p>
+                      Shukriya meri Betu Bubu, itna beintehaa pyaar dene ke liye,<br/>
+                      Mere nakhron, meri baaton aur mujhe yun apnane ke liye.<br/>
+                      Mere din ka sukoon, meri muskaan ki wajah banne ke liye,<br/>
+                      Aur bina gine itna pyaar lutaane ke liye.
+                    </p>
+                    <p>
+                      Bas itni si khwahish hai, tera chehra yunhi muskurata rahe,<br/>
+                      Tere dil ka har ek khoobsurat khwaab haqeeqat ban jaaye.<br/>
+                      Main bhi har din tujhe samajhne ki koshish karta rahun,<br/>
+                      Aur humara yeh pyaara sa rishta har din aur gehra hota jaaye.
+                    </p>
+                    <p>
+                      Tu meri Betu, meri Bubu, meri pyaari si Janeman hai,<br/>
+                      Tujhse hi meri duniya mein itni saari roshni hai.<br/>
+                      Aaj, kal aur har aane wale kal mein bas yahi kehna hai —<br/>
+                      Tera hona mere liye ek bahut khoobsurat rehmat hai. ♡
+                    </p>
+                  </div>
+                  <span className="signature">Hamesha tumhara, with endless love ♡</span>
                 </div>
               )}
             </div>
